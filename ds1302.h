@@ -10,7 +10,7 @@
  * 2. Redistributions in binary form must reproduce the above copyright notice,
  *    this list of conditions and the following disclaimer in the documentation
  *    and/or other materials provided with the distribution.
- * 3. Neither the name of the copyright holder nor the names of itscontributors
+ * 3. Neither the name of the copyright holder nor the names of its contributors
  *    may be used to endorse or promote products derived from this software without
  *    specific prior written permission.
  *
@@ -131,9 +131,9 @@ esp_err_t ds1302_set_time(ds1302_t *dev, const struct tm *time);
  * @brief Read RAM contents into the buffer
  *
  * @param dev Device descriptor
- * @param offset Start byte, 0..55
+ * @param offset Start byte, 0..DS1302_RAM_SIZE-1
  * @param[out] buf Buffer
- * @param len Bytes to read, 1..56
+ * @param len Bytes to read, 1..DS1302_RAM_SIZE-offset
  *
  * @return `ESP_OK` on success
  */
@@ -143,13 +143,13 @@ esp_err_t ds1302_read_sram(ds1302_t *dev, uint8_t offset, void *buf, uint8_t len
  * @brief Write buffer to RTC RAM
  *
  * @param dev Device descriptor
- * @param offset Start byte, 0..55
+ * @param offset Start byte, 0..DS1302_RAM_SIZE-1
  * @param buf Buffer
- * @param len Bytes to write, 1..56
+ * @param len Bytes to write, 1..DS1302_RAM_SIZE-offset
  *
  * @return `ESP_OK` on success
  */
-esp_err_t ds1302_write_sram(ds1302_t *dev, uint8_t offset, void *buf, uint8_t len);
+esp_err_t ds1302_write_sram(ds1302_t *dev, uint8_t offset, const void *buf, uint8_t len);
 
 #ifdef __cplusplus
 }
